@@ -13,10 +13,14 @@ const ETAPES_CONFIG = [
 
 // dateLecon: string "YYYY-MM-DD"
 // retourne [{ label, ordre, date }] avec date au format "YYYY-MM-DD"
+//
+// On calcule en UTC pur (Date.UTC) plutôt qu'avec "new Date(dateLecon)" + setDate() :
+// cette dernière approche interprète la date en fuseau local puis toISOString() la
+// reconvertit en UTC, ce qui peut décaler le résultat d'un jour selon le fuseau du serveur.
 function calculerEtapes(dateLecon) {
+  const [annee, mois, jour] = dateLecon.split("-").map(Number);
   return ETAPES_CONFIG.map((cfg, index) => {
-    const d = new Date(dateLecon + "T00:00:00");
-    d.setDate(d.getDate() + cfg.jours);
+    const d = new Date(Date.UTC(annee, mois - 1, jour + cfg.jours));
     return {
       label: cfg.label,
       ordre: index + 1,

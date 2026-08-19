@@ -120,6 +120,11 @@ main {
   border-radius: 6px;
   background: var(--bg-subtle);
   border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.echeance:hover {
+  border-color: #d5d3cd;
 }
 
 .echeance.en-retard {
@@ -282,6 +287,17 @@ main {
   border-color: #dcdad3;
 }
 
+.carte-fiche.surlignee {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-bg);
+  animation: pulse-surlignage 1.6s ease-out;
+}
+
+@keyframes pulse-surlignage {
+  0% { box-shadow: 0 0 0 5px var(--orange-bg); }
+  100% { box-shadow: 0 0 0 3px var(--orange-bg); }
+}
+
 .carte-entete {
   display: flex;
   justify-content: space-between;
@@ -352,11 +368,57 @@ main {
 }
 
 .carte-etapes li {
+  padding: 0.15rem 0;
+}
+
+.etape-ligne-principale {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.15rem 0;
 }
+
+.btn-decaler {
+  font-family: var(--police);
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+  background: var(--bg);
+  color: var(--texte-leger);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-decaler:hover { background: var(--bg-hover); color: var(--texte); }
+
+.etape-decalage {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0.15rem calc(2.4rem + 0.5rem);
+}
+
+.etape-decalage input[type="date"] {
+  font-family: var(--police);
+  font-size: 0.82rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--texte);
+}
+
+.etape-decalage .btn-valider-decalage {
+  font-family: var(--police);
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  background: var(--noir-doux);
+  color: white;
+  cursor: pointer;
+}
+.etape-decalage .btn-valider-decalage:hover { background: #1f1f1f; }
 
 .carte-etapes .etape-label {
   font-weight: 600;

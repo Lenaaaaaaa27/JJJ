@@ -18,7 +18,8 @@ CREATE TABLE etapes (
     label TEXT NOT NULL,       -- 'J0', 'J1', 'J3', 'J7', 'J14', 'J30'
     ordre INTEGER NOT NULL,    -- 1, 2, 3 (ordre d'affichage)
     date DATE NOT NULL,
-    fait BOOLEAN NOT NULL DEFAULT false
+    fait BOOLEAN NOT NULL DEFAULT false,
+    reporte BOOLEAN NOT NULL DEFAULT false -- true dès qu'on a décalé cette échéance (marquée en retard tant que non faite)
 );
 
 -- Un fichier déposé (PDF, image, note...) rattaché à une fiche, stocké dans MinIO.

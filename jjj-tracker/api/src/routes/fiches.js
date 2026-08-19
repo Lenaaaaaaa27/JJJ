@@ -15,7 +15,7 @@ async function chargerFichesCompletes(whereClause = "", params = []) {
 
   const ficheIds = fiches.map((f) => f.id);
   const { rows: etapes } = await pool.query(
-    `SELECT id, fiche_id, label, ordre, date, fait FROM etapes WHERE fiche_id = ANY($1) ORDER BY ordre ASC`,
+    `SELECT id, fiche_id, label, ordre, date, fait, reporte FROM etapes WHERE fiche_id = ANY($1) ORDER BY ordre ASC`,
     [ficheIds]
   );
   const { rows: fichiers } = await pool.query(
@@ -35,6 +35,7 @@ async function chargerFichesCompletes(whereClause = "", params = []) {
         label: e.label,
         date: e.date.toISOString().slice(0, 10),
         fait: e.fait,
+        reporte: e.reporte,
       })),
     fichiers: fichiers
       .filter((doc) => doc.fiche_id === f.id)
@@ -99,13 +100,35 @@ router.post("/fiches", async (req, res) => {
   }
 });
 
-// PATCH /api/fiches/:ficheId/etapes/:etapeId — coche/décoche une échéance
+// PATCH /api/fiches/:ficheId/etapes/:etapeId — coche/décoche une échéance,
+// et/ou la décale à une nouvelle date (report d'une révision pas terminée).
 router.patch("/fiches/:ficheId/etapes/:etapeId", async (req, res) => {
   const { ficheId, etapeId } = req.params;
-  const { fait } = req.body;
+  const { fait, date } = req.body;
+
+  const champs = [];
+  const valeurs = [];
+  if (fait !== undefined) {
+    champs.push(`fait = $${champs.length + 1}`);
+    valeurs.push(!!fait);
+    // Une fois validée, l'étape n'est plus "en retard signalé".
+    if (fait) { champs.push(`reporte = $${champs.length + 1}`); valeurs.push(false); }
+  }
+  if (date !== undefined) {
+    champs.push(`date = $${champs.length + 1}`);
+    valeurs.push(date);
+    // Un décalage marque l'étape comme en retard tant qu'elle n'est pas faite.
+    champs.push(`reporte = $${champs.length + 1}`);
+    valeurs.push(true);
+  }
+  if (champs.length === 0) {
+    return res.status(400).json({ error: "Rien à mettre à jour" });
+  }
+
+  valeurs.push(etapeId, ficheId);
   const { rowCount } = await pool.query(
-    `UPDATE etapes SET fait = $1 WHERE id = $2 AND fiche_id = $3`,
-    [!!fait, etapeId, ficheId]
+    `UPDATE etapes SET ${champs.join(", ")} WHERE id = $${valeurs.length - 1} AND fiche_id = $${valeurs.length}`,
+    valeurs
   );
   if (rowCount === 0) return res.status(404).json({ error: "Étape introuvable" });
   res.json({ ok: true });
