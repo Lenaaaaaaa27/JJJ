@@ -1,0 +1,464 @@
+/* ===== Police ======================================================
+   Inter partout, comme Notion : une seule famille, plusieurs graisses,
+   pas de police manuscrite. Repli sur la pile système si hors-ligne. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #ffffff;
+  --bg-page: #fbfbfa;
+  --bg-hover: #f1f1ef;
+  --bg-subtle: #f7f6f3;
+  --border: #e9e9e7;
+  --texte: #37352f;
+  --texte-leger: #787774;
+  --texte-tres-leger: #9b9a97;
+  --noir-doux: #2f2f2f;
+
+  --rouge: #eb5757;
+  --rouge-bg: #fbe4e1;
+  --orange: #d9730d;
+  --orange-bg: #fbecdd;
+  --vert: #448361;
+  --vert-bg: #ddedea;
+  --gris-pastille: #d3d1cb;
+
+  --rayon: 8px;
+  --ombre: 0 1px 2px rgba(15, 15, 15, 0.06), 0 1px 1px rgba(15, 15, 15, 0.04);
+
+  --police: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 1.25rem 4rem;
+  font-family: var(--police);
+  color: var(--texte);
+  background: var(--bg-page);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ===== En-tête ====================================================== */
+.entete {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 0 1.25rem;
+}
+
+.entete h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.02em;
+  color: var(--noir-doux);
+}
+
+.craie {
+  font-size: 1.7rem;
+  margin-right: 0.3rem;
+}
+
+.sous-titre {
+  font-size: 0.95rem;
+  color: var(--texte-leger);
+  margin: 0.35rem 0 0;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ===== Blocs génériques ============================================= */
+.bloc {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--rayon);
+  padding: 1.4rem 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--ombre);
+}
+
+.bloc h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 1rem;
+  color: var(--noir-doux);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bloc-urgent {
+  border-color: #f0ddc8;
+  background: #fffdf9;
+}
+
+.message-vide {
+  font-size: 0.9rem;
+  color: var(--texte-tres-leger);
+  margin: 0;
+}
+
+/* ===== Liste "à réviser aujourd'hui" ================================ */
+.liste-echeances {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.echeance {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.echeance.en-retard {
+  background: var(--rouge-bg);
+  border-color: #f3cbc5;
+}
+
+.echeance .badge {
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  color: white;
+  background: var(--orange);
+  white-space: nowrap;
+}
+
+.echeance.en-retard .badge {
+  background: var(--rouge);
+}
+
+.echeance .echeance-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.echeance .echeance-titre {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.echeance .echeance-matiere {
+  font-size: 0.8rem;
+  color: var(--texte-leger);
+}
+
+.echeance button {
+  font-family: var(--police);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  background: var(--bg);
+  color: var(--texte);
+  cursor: pointer;
+}
+
+.echeance button:hover { background: var(--bg-hover); border-color: #d5d3cd; }
+
+/* ===== Formulaire ==================================================== */
+.formulaire {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 0.9rem;
+  align-items: end;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.champ label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--texte-leger);
+}
+
+.champ input {
+  font-family: var(--police);
+  font-size: 0.92rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--texte);
+}
+
+.champ input:focus {
+  outline: none;
+  border-color: #b9b7ae;
+  box-shadow: 0 0 0 3px rgba(55, 53, 47, 0.06);
+}
+
+.bouton {
+  font-family: var(--police);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+}
+
+.bouton-craie {
+  background: var(--noir-doux);
+  color: white;
+}
+.bouton-craie:hover { background: #1f1f1f; }
+
+.bouton-ardoise {
+  background: var(--bg);
+  color: var(--texte);
+  border: 1px solid var(--border);
+}
+.bouton-ardoise:hover { background: var(--bg-hover); }
+
+/* ===== Chips de filtre par matière =================================== */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.chip {
+  font-family: var(--police);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  color: var(--texte-leger);
+}
+
+.chip:hover { background: var(--bg-hover); }
+
+.chip.actif {
+  background: var(--noir-doux);
+  border-color: var(--noir-doux);
+  color: white;
+}
+
+/* ===== Grille de fiches =============================================== */
+.grille-fiches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.9rem;
+}
+
+.carte-fiche {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--rayon);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.carte-fiche:hover {
+  box-shadow: var(--ombre);
+  border-color: #dcdad3;
+}
+
+.carte-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.carte-matiere {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--texte);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.bouton-supprimer {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  opacity: 0.4;
+  border-radius: 4px;
+  padding: 0.15rem 0.3rem;
+}
+.bouton-supprimer:hover { opacity: 1; background: var(--bg-hover); }
+
+.carte-titre {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--noir-doux);
+}
+
+.carte-date {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--texte-tres-leger);
+}
+
+/* Pastilles de progression */
+.progression {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.pastille {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gris-pastille);
+}
+.pastille.fait { background: var(--vert); }
+.pastille.retard { background: var(--rouge); }
+.pastille.aujourdhui { background: var(--orange); }
+.pastille.avenir { background: var(--gris-pastille); }
+
+.carte-etapes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.carte-etapes li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+}
+
+.carte-etapes .etape-label {
+  font-weight: 600;
+  min-width: 2.4rem;
+  color: var(--texte);
+}
+
+.carte-etapes .etape-date {
+  color: var(--texte-tres-leger);
+  flex: 1;
+}
+
+.carte-etapes li.retard .etape-label,
+.carte-etapes li.retard .etape-date { color: var(--rouge); font-weight: 600; }
+
+.carte-etapes input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--noir-doux);
+  cursor: pointer;
+}
+
+/* ===== Fichiers joints & zone de dépôt ================================ */
+.liste-fichiers-joints {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+}
+
+.liste-fichiers-joints li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-subtle);
+  border-radius: 6px;
+  padding: 0.3rem 0.55rem;
+}
+
+.liste-fichiers-joints a {
+  color: var(--texte);
+  text-decoration: none;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.liste-fichiers-joints a:hover { text-decoration: underline; }
+
+.liste-fichiers-joints button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+.liste-fichiers-joints button:hover { opacity: 1; }
+
+.zone-depot {
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 0.6rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--texte-tres-leger);
+  cursor: pointer;
+}
+
+.zone-depot:hover {
+  background: var(--bg-subtle);
+}
+
+.zone-depot.survol {
+  border-color: var(--noir-doux);
+  background: var(--bg-subtle);
+  color: var(--texte);
+}
+
+/* ===== Pied de page ===================================================== */
+.pied {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pied-note {
+  font-size: 0.78rem;
+  color: var(--texte-tres-leger);
+  margin-left: auto;
+}
+
+/* ===== Responsive ========================================================= */
+@media (max-width: 640px) {
+  .entete { padding-top: 2rem; }
+  .entete h1 { font-size: 1.6rem; }
+  .formulaire { grid-template-columns: 1fr; }
+  .pied { flex-direction: column; align-items: stretch; }
+  .pied-note { margin-left: 0; text-align: center; }
+}

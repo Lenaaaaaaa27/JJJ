@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cahier JJJ — Révisions espacées</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="entete">
+  <h1><span class="craie">📖</span> Cahier JJJ</h1>
+  <p class="sous-titre">J0 · J1 · J3 · J7 · J14 · J30 — la méthode de révision espacée</p>
+</header>
+
+<main>
+
+  <!-- Bloc "à réviser aujourd'hui" -->
+  <section class="bloc bloc-urgent" id="section-a-reviser">
+    <h2>📌 À réviser aujourd'hui</h2>
+    <ul id="liste-a-reviser" class="liste-echeances">
+      <!-- rempli dynamiquement par script.js -->
+    </ul>
+    <p id="rien-a-reviser" class="message-vide" hidden>Rien à réviser aujourd'hui. Bravo, tu es à jour ! 🎉</p>
+  </section>
+
+  <!-- Formulaire de création -->
+  <section class="bloc" id="section-nouvelle-fiche">
+    <h2>✏️ Nouvelle fiche</h2>
+    <form id="form-fiche" class="formulaire">
+      <div class="champ">
+        <label for="input-matiere">Matière</label>
+        <input type="text" id="input-matiere" list="liste-matieres" placeholder="ex: SVT" required />
+        <datalist id="liste-matieres"></datalist>
+      </div>
+      <div class="champ">
+        <label for="input-titre">Titre / chapitre</label>
+        <input type="text" id="input-titre" placeholder="ex: La méiose" required />
+      </div>
+      <div class="champ">
+        <label for="input-date">Date de la leçon</label>
+        <input type="date" id="input-date" required />
+      </div>
+      <button type="submit" class="bouton bouton-craie">Ajouter la fiche</button>
+    </form>
+  </section>
+
+  <!-- Liste de toutes les fiches -->
+  <section class="bloc" id="section-fiches">
+    <h2>📚 Mes fiches</h2>
+    <div id="chips-matieres" class="chips"></div>
+    <div id="liste-fiches" class="grille-fiches"></div>
+    <p id="aucune-fiche" class="message-vide" hidden>Aucune fiche pour le moment. Ajoute ta première fiche ci-dessus !</p>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <button id="btn-export" class="bouton bouton-ardoise">⬇️ Exporter mes données</button>
+  <label class="bouton bouton-ardoise" for="input-import">⬆️ Importer</label>
+  <input type="file" id="input-import" accept="application/json" hidden />
+  <span class="pied-note">Données stockées localement dans la base Docker — 100% privé.</span>
+</footer>
+
+<!-- Modèle (template) d'une carte de fiche, dupliqué en JS -->
+<template id="template-carte-fiche">
+  <article class="carte-fiche">
+    <div class="carte-entete">
+      <span class="carte-matiere"></span>
+      <button class="bouton-supprimer" title="Supprimer cette fiche">🗑️</button>
+    </div>
+    <h3 class="carte-titre"></h3>
+    <p class="carte-date"></p>
+
+    <div class="progression"></div>
+
+    <ul class="carte-etapes"></ul>
+
+    <div class="carte-fichiers">
+      <ul class="liste-fichiers-joints"></ul>
+      <div class="zone-depot">
+        📎 Dépose un fichier ici (cours, notes...) ou clique
+        <input type="file" class="input-fichier-cache" hidden />
+      </div>
+    </div>
+  </article>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>

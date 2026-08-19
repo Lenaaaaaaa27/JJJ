@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-jjj}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-jjj}
+      POSTGRES_DB: ${POSTGRES_DB:-jjj}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-jjj}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-jjjadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-jjjadmin123}
+    ports:
+      - "9001:9001" # console web MinIO, pratique pour regarder le bucket
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-jjj}:${POSTGRES_PASSWORD:-jjj}@db:5432/${POSTGRES_DB:-jjj}
+      MINIO_ENDPOINT: minio
+      MINIO_PORT: 9000
+      MINIO_USE_SSL: "false"
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-jjjadmin}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-jjjadmin123}
+      MINIO_BUCKET: jjj-fichiers
+      PORT: 3000
+    ports:
+      # 0.0.0.0 pour pouvoir y accéder depuis un autre appareil du même réseau local (ex: téléphone)
+      - "3000:3000"
+
+volumes:
+  db_data:
+  minio_data:
